@@ -86,7 +86,7 @@ Bridgetown comes with support for two template languages out of the box, with mo
 
 For more power and a greater "Ruby-like" experience, you can switch to using [ERB](/docs/erb-and-beyond). Just like in Rails and other Ruby frameworks, ERB lets you write actual Ruby code within your HTML and Markdown files, which provides additional flexibility and access to the entire world of gems for advanced data processing. But with great power comes great responsibility, and it's easier to make breaking mistakes when writing ERB (Liquid tends to be more forgiving). Which option is best for your project? It depends mostly on personal preference and which specific features you need.
 
-Other template languages available are [Serbea](https://www.serbea.dev) (a "superset" of ERB which adds back in some of the elegant filtering features provided by Liquid along with other shorthand expressions), [Slim](https://github.com/bridgetownrb/bridgetown-slim), and [Haml](https://github.com/bridgetownrb/bridgetown-haml). And if you _really_ want to go out on a limb, you can even [render Lit components right in your Ruby template files](https://github.com/bridgetownrb/bridgetown-lit-renderer)!
+Other template languages available are [Serbea](https://serbea.bridgetownrb.com) (a "superset" of ERB which adds back in some of the elegant filtering features provided by Liquid along with other shorthand expressions), [Slim](https://github.com/bridgetownrb/bridgetown-slim), and [Haml](https://github.com/bridgetownrb/bridgetown-haml). And if you _really_ want to go out on a limb, you can even [render Lit components right in your Ruby template files](https://github.com/bridgetownrb/bridgetown-lit-renderer)!
 
 ### And the Rest…?
 
