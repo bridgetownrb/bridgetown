@@ -6,7 +6,7 @@ category: template-engines
 template_engine: erb
 ---
 
-Bridgetown's implementation language, Ruby, has a rich history of providing "Embedded RuBy" aka ERB templates and view layers across a wide variety of tools and frameworks. In addition to ERB, Bridgetown provides two additional Ruby-based template types: [Serbea](https://www.serbea.dev) (a superset of ERB), and **Streamlined** (which is a form of pure Ruby code).
+Bridgetown's implementation language, Ruby, has a rich history of providing "Embedded RuBy" aka ERB templates and view layers across a wide variety of tools and frameworks. In addition to ERB, Bridgetown provides two additional Ruby-based template types: [Serbea](https://serbea.bridgetownrb.com) (a superset of ERB), and **Streamlined** (which is a form of pure Ruby code).
 
 <%= render Note.new do %>
   New Bridgetown sites are configured with ERB by default. But you can start off a project with another engine like Serbea or Liquid [with a configuration change](/docs/template-engines#site-wide-configuration), and you can use multiple template types in a single project.

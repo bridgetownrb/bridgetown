@@ -32,7 +32,7 @@ Live reloading in development is **dramatically faster** on average now with the
 
 There's now a go-to inflector to handle various **string conversions** (aka `folder_name/file_path.rb` → `FolderName::RubyFilePath`) [using dry-inflector](https://edge.bridgetownrb.com/docs/configuration/initializers#inflector) (docs).
 
-We've added support for new [Serbea 2.0](https://serbea.dev) template features, including the `pipe` helper which can be used even in ERB templates. And in addition, we now have a **pure Ruby template syntax via Streamlined**. Documentation is forthcoming, but [you can take a peak at what authoring HTML using Streamlined looks like](https://codeberg.org/jaredwhite/streamlined/src/commit/7aed52d4fe60f5315d228075a06b80a3fbc6d816/test/test_streamlined.rb#L32). This is Bridgetown's official answer to techniques like `content_tag` in Rails or gems like Phlex, and it takes a great deal of inspiration from JavaScript's tagged template literals.
+We've added support for new [Serbea 2.0](https://serbea.bridgetownrb.com) template features, including the `pipe` helper which can be used even in ERB templates. And in addition, we now have a **pure Ruby template syntax via Streamlined**. Documentation is forthcoming, but [you can take a peak at what authoring HTML using Streamlined looks like](https://codeberg.org/jaredwhite/streamlined/src/commit/7aed52d4fe60f5315d228075a06b80a3fbc6d816/test/test_streamlined.rb#L32). This is Bridgetown's official answer to techniques like `content_tag` in Rails or gems like Phlex, and it takes a great deal of inspiration from JavaScript's tagged template literals.
 
 ### What's Changed
 
