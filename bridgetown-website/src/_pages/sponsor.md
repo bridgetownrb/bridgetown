@@ -2,8 +2,10 @@
 title: Become a Bridgetown Sponsor Today
 ---
 
+[![Donate via Ko-fi](/images/support_me_on_kofi_blue.png){: style="width: 300px"}](https://ko-fi.com/bridgetownjared){:target="_blank"}{:style="line-height: 1"}
+_- or -_{:style="opacity: 0.67"}
 [![Donate via Liberapay](/images/lp-donate.svg){: style="width: 200px"}](https://liberapay.com/jaredwhite){:target="_blank"}
-{:style="text-align: center"}
+{:style="text-align: center; display: grid"}
 
 ## Q4 2026 Monthly Goal: <ui-label style="display: inline-block; background: var(--color-syntax-mid-green); color: white; padding-inline: 6px; border-radius: 6px">$300</ui-label> <small>(USD)</small>
 
@@ -12,7 +14,7 @@ title: Become a Bridgetown Sponsor Today
 </p>
 
 <p style="max-inline-size: 38ch; text-align: center; margin-inline: auto">
-  <small markdown="span">Special thanks to **moonglum**, **tomdebruijn**, **andrewmcodes**, **wout**, and additional private donors for your [contributions](https://github.com/bridgetownrb/bridgetown#current-sponsors--) to our pledge!</small>
+  <small markdown="span">Special thanks to **moonglum**, **tomdebruijn**, **andrewmcodes**, **wout**, and additional private donors for your [contributions](https://github.com/bridgetownrb/bridgetown#current-sponsors--) to our pledge! [Read about our goal tiers here ↗️](https://4000.pgy.whitefusion.studio/news/fundraising-to-save-bridgetown/){:style="text-decoration: none; font-weight: bold"}</small>
 </p>
 
 ----
@@ -30,8 +32,10 @@ Thanks for your willingness to sponsor me. **Let's build a better web together.*
 
 _Jared White_ 🙏
 
+[![Donate via Ko-fi](/images/support_me_on_kofi_blue.png){: style="width: 300px"}](https://ko-fi.com/bridgetownjared){:target="_blank"}{:style="line-height: 1"}
+_- or -_{:style="opacity: 0.67"}
 [![Donate via Liberapay](/images/lp-donate.svg){: style="width: 200px"}](https://liberapay.com/jaredwhite){:target="_blank"}
-{:style="text-align: center"}
+{:style="text-align: center; display: grid"}
 
 ----
 
