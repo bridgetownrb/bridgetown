@@ -64,7 +64,8 @@ module Bridgetown
         content = Bridgetown::Utils.reindent_for_markdown(
           block.nil? ? input.to_s : view.capture(&block)
         )
-        content = wikilinkify(content) if site.config.initializers[:wikilinks]&.completed?
+        # TODO: we need a more ergonomic way of checking if a site initializer has run
+        content = wikilinkify(content) if site.config.initializers&.[](:wikilinks)&.completed?
         converter = site.find_converter_instance(Bridgetown::Converters::Markdown)
         safe(converter.convert(content).strip)
       end
