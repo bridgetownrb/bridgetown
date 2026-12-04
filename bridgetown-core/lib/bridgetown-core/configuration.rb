@@ -9,6 +9,8 @@ module Bridgetown
     REQUIRE_DENYLIST = %i(external_sources parse_routes ssr wikilinks) # rubocop:disable Style/MutableConstant
 
     Initializer = Struct.new(:name, :block, :completed) do
+      alias_method :completed?, :completed
+
       def to_s
         "#{name} (Initializer)"
       end
