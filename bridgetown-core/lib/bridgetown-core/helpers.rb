@@ -64,8 +64,28 @@ module Bridgetown
         content = Bridgetown::Utils.reindent_for_markdown(
           block.nil? ? input.to_s : view.capture(&block)
         )
+        # TODO: we need a more ergonomic way of checking if a site initializer has run
+        content = wikilinkify(content) if site.config.initializers&.[](:wikilinks)&.completed?
         converter = site.find_converter_instance(Bridgetown::Converters::Markdown)
         safe(converter.convert(content).strip)
+      end
+
+      # Parse input string to convert wikilinks to Markdown links.
+      #
+      # @param input [String] the text to parse, if no block is passed
+      # @return [String]
+      def wikilinkify(input = nil, &block)
+        content = block.nil? ? input.to_s : view.capture(&block)
+        resource = if view.respond_to?(:resource)
+                     # We're in a resource rendering context
+                     view.resource
+                   elsif view.respond_to?(:view_context)
+                     # We're in a component rendering context, although it's
+                     # likely the component's own `slot` method will be called
+                     # in this context
+                     view.view_context.resource
+                   end
+        Bridgetown::Utils::Wikilinks.new(resource:).parse_content(content)
       end
 
       # This helper will generate the correct permalink URL for the file path.
