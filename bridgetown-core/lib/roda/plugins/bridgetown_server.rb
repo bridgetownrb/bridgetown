@@ -15,7 +15,7 @@ class Roda
         app.plugin :initializers
         app.plugin :common_logger, Bridgetown::Rack::Logger.new($stdout), method: :info
         app.plugin :json
-        app.plugin :json_parser
+        app.plugin :json_parser, { content_type_regexp: /\Aapplication\/(?:vnd.api+)?json\b/i }
         app.plugin :ssg, root: Bridgetown::Current.preloaded_configuration.destination
         app.plugin :not_found do
           output_folder = Bridgetown::Current.preloaded_configuration.destination
