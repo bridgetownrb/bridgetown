@@ -107,10 +107,10 @@ module Bridgetown
 
     def h(input) = Erubi.h(input)
 
-    def partial(partial_name = nil, **options, &block)
+    def partial(partial_name = nil, **options, &block) # rubocop:disable MetricsMetrics/CyclomaticComplexity, Metrics/PerceivedComplexity
       partial_name = options[:template] if partial_name.nil? && options[:template]
       partial_path = _partial_path(partial_name, self.class.extname_list.first.delete_prefix("."))
-      unless _partial_path_exist?(partial_path)
+      unless partial_name.start_with?("/") || _partial_path_exist?(partial_path)
         @_call_super_method = true
         return super
       end

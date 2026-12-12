@@ -4,6 +4,7 @@ module Bridgetown
   module Converters
     # Markdown converter.
     # For more info on converters see https://bridgetownrb.com/docs/plugins/converters/
+    # @see Bridgetown::MarkdownView for processing Markdown files as partials
     class Markdown < Converter
       support_slots
 

@@ -22,6 +22,30 @@ module Bridgetown
     end
   end
 
+  class MarkdownView < SerbeaView
+    input :md # this is overridden by a site config based on `markdown_ext`
+
+    def partial(partial_name, **options)
+      partial_path = nil
+
+      self.class.extname_list.each do |ext|
+        next if partial_path
+
+        path = _partial_path(partial_name, ext.delete_prefix("."))
+        partial_path = _partial_path_exist?(path) && path
+      end
+
+      raise "No Markdown file could be found for #{partial_name}" unless partial_path
+
+      if options.empty?
+        markdown_content = File.read(partial_path)
+        markdownify(markdown_content)
+      else
+        markdownify(_render_partial(partial_path, **options))
+      end
+    end
+  end
+
   module Converters
     class SerbeaTemplates < Converter
       priority :highest

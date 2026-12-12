@@ -332,7 +332,7 @@ class TestResource < BridgetownUnitTest
 
         <blockquote>
           <p>Well, <em>this</em> is quite interesting &lt;script&gt;alert('bad!')&lt;/script&gt;! =)</p>
-        </blockquote><ul>
+        </blockquote><p>How <mark>exciting</mark>, <em>yes?</em></p><ul>
         <li>0</li>
         <li>1</li>
         <li>2</li>

@@ -93,6 +93,41 @@ module Bridgetown
       @paginator = resource.paginator if resource.respond_to?(:paginator)
       @site = resource.site
       @support_data_as_view_methods = @site.config.support_data_as_view_methods
+      import_imports if @site.config.support_rendering_imports
+    end
+
+    def import_imports # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+      return unless data.imports || layout&.data&.imports
+
+      tmpl_file_dir = File.dirname(resource.path)
+
+      data.imports&.each do |import_key, import_path|
+        define_import_helper_method(import_key, import_path, tmpl_file_dir)
+      end
+
+      return unless layout&.data&.imports
+
+      tmpl_file_dir = File.dirname(layout.path)
+      layout.data.imports.each do |import_key, import_path|
+        define_import_helper_method(import_key, import_path, tmpl_file_dir)
+      end
+    end
+
+    def define_import_helper_method(import_key, import_path, tmpl_file_dir)
+      resolved_item = if import_path.is_a?(Class) || %r!^[A-Z]!.match?(import_path)
+                        import_path.is_a?(Class) ? import_path : Kernel.const_get(import_path)
+                      else
+                        File.expand_path(import_path.to_s, tmpl_file_dir)
+                      end
+      define_singleton_method import_key do |**options, &block|
+        return render(resolved_item.new(**options), &block) if resolved_item.is_a?(Class)
+
+        view_class = _view_class_for_partial(resolved_item)
+
+        view_class.new(resource).tap do |view|
+          view.resource.roda_app = self.class.virtual_view.resource.roda_app
+        end.partial(resolved_item, **options, &block)
+      end
     end
 
     def data = resource.data
@@ -204,16 +239,23 @@ module Bridgetown
     end
 
     def _partial_path(partial_name, ext)
+      unless partial_name.is_a?(String)
+        raise "Rendering failed: #{partial_name} is not a string or renderable component"
+      end
+      return partial_name if partial_name.start_with?("/")
+
       partial_name = partial_name.split("/").tap { _1.last.prepend("_") }.join("/")
 
       site.in_source_dir(site.config[:partials_dir], "#{partial_name}.#{ext}")
     end
 
     def _locate_partial(partial_name)
+      return partial_name if partial_name.start_with?("/")
+
       found_file = nil
 
-      # TODO: make this configurable
-      %w(erb serb rb slim haml).each do |ext|
+      # TODO: make this fully configurable
+      (%w(erb serb rb slim haml) + site.config["markdown_ext"].split(",")).each do |ext|
         next if found_file
 
         path = _partial_path(partial_name, ext)

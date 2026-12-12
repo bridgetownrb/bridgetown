@@ -14,6 +14,9 @@ class Bridgetown::Site
       loaders_manager.setup_loaders
       self.converters = instantiate_subclasses(Bridgetown::Converter)
       self.generators = instantiate_subclasses(Bridgetown::Generator)
+      Bridgetown::MarkdownView.input(
+        config["markdown_ext"].split(",").reject { _1 == "md" } # avoid dup
+      )
     end
 
     # Run all Generators.

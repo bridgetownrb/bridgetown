@@ -37,6 +37,10 @@ if data.include_markdown
     MARKDOWN
     }
   end
+  # TODO: so, `render { partial("/home/..../bridgetown/bridgetown-core/test/resources/src/_partials/_a_markdown_partial.markdown") }`
+  # does not work because it's calling the wrong `partial`. The imports style of doing it
+  # resolves to the correct class when it calls `partial`, but that does not.
+  render { partial("a_markdown_partial") }
 end
 
 render html->{ <<~HTML

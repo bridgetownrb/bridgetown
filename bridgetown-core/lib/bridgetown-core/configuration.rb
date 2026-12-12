@@ -89,6 +89,7 @@ module Bridgetown
       "markdown"                     => "kramdown",
       "highlighter"                  => "rouge",
       "support_data_as_view_methods" => true,
+      "support_rendering_imports"    => true,
 
       # Output Configuration
       "base_path"                    => "/",
