@@ -2,6 +2,8 @@
 layout: erblayout
 title: I'm an ERB Page
 page_var: 123
+imports:
+  ruby_component: RubyComponent
 ---
 
 One two three: <%= page.data[:page_var] * 10 %>
@@ -25,7 +27,7 @@ Oats, <%= array_to_sentence_string ["peas", "beans", "barley"] %> grow.
 
 <p class="<%= class_map blank: !''.empty?, truthy: true, 'more-truthy' => 'yes' == 'yes', falsy: nil, 'more-falsy' => 'no' == 'yes' %>">classes!</p>
 
-<%= render RubyComponent.new %>
+<%= ruby_component %>
 
 <%= render(Card.new(title: "I'm a card", footer: "I'm a footer")) do |c| %>
   <% c.slot :image do %>

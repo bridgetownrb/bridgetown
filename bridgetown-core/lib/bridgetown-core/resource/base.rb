@@ -217,6 +217,7 @@ module Bridgetown
       def path
         (model.origin.respond_to?(:original_path) ? model.origin.original_path : relative_path).to_s
       end
+      alias_method :resource_path, :path
 
       # @return [String]
       def absolute_url

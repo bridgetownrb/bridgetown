@@ -186,6 +186,11 @@ module Bridgetown
       @relative_path ||= File.join(*[@dir, @name].map(&:to_s).reject(&:empty?)).delete_prefix("/")
     end
 
+    # The file path to the underlying resource associated with this generated page (if any)
+    def resource_path
+      original_resource&.path
+    end
+
     # The output extension of the page.
     #
     # @return [String]

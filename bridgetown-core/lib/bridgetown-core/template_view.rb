@@ -24,6 +24,7 @@ module Bridgetown
     require "bridgetown-core/helpers"
 
     using Bridgetown::Refinements
+    include Bridgetown::ImportsRenderable
     include Bridgetown::Streamlined
 
     attr_reader :layout, :resource, :paginator, :site, :content
@@ -81,6 +82,7 @@ module Bridgetown
       def render(...) = virtual_view.render(...)
     end
 
+    # @param convertible [Bridgetown::Resource::Base, Bridgetown::GeneratedPage, Bridgetown::Layout]
     def initialize(convertible)
       if convertible.is_a?(Layout)
         @layout = convertible
@@ -93,41 +95,7 @@ module Bridgetown
       @paginator = resource.paginator if resource.respond_to?(:paginator)
       @site = resource.site
       @support_data_as_view_methods = @site.config.support_data_as_view_methods
-      import_imports if @site.config.support_rendering_imports
-    end
-
-    def import_imports # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
-      return unless data.imports || layout&.data&.imports
-
-      tmpl_file_dir = File.dirname(resource.path)
-
-      data.imports&.each do |import_key, import_path|
-        define_import_helper_method(import_key, import_path, tmpl_file_dir)
-      end
-
-      return unless layout&.data&.imports
-
-      tmpl_file_dir = File.dirname(layout.path)
-      layout.data.imports.each do |import_key, import_path|
-        define_import_helper_method(import_key, import_path, tmpl_file_dir)
-      end
-    end
-
-    def define_import_helper_method(import_key, import_path, tmpl_file_dir)
-      resolved_item = if import_path.is_a?(Class) || %r!^[A-Z]!.match?(import_path)
-                        import_path.is_a?(Class) ? import_path : Kernel.const_get(import_path)
-                      else
-                        File.expand_path(import_path.to_s, tmpl_file_dir)
-                      end
-      define_singleton_method import_key do |**options, &block|
-        return render(resolved_item.new(**options), &block) if resolved_item.is_a?(Class)
-
-        view_class = _view_class_for_partial(resolved_item)
-
-        view_class.new(resource).tap do |view|
-          view.resource.roda_app = self.class.virtual_view.resource.roda_app
-        end.partial(resolved_item, **options, &block)
-      end
+      _import_imports if @site.config.support_rendering_imports
     end
 
     def data = resource.data
@@ -210,6 +178,23 @@ module Bridgetown
     def inspect = "#<#{self.class} layout=#{layout&.label} resource=#{resource.relative_path}>"
 
     private
+
+    def _import_imports # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+      return unless data.imports || layout&.data&.imports
+
+      resource_dir = File.dirname(resource.resource_path)
+
+      data.imports&.each do |import_key, import_path|
+        _define_import_helper_method(import_key, import_path, resource_dir, self)
+      end
+
+      return unless layout&.data&.imports
+
+      layout_dir = File.dirname(layout.path)
+      layout.data.imports.each do |import_key, import_path|
+        _define_import_helper_method(import_key, import_path, layout_dir, self)
+      end
+    end
 
     def _render_statement(component, options)
       render_statement = options[:_block_content] ?

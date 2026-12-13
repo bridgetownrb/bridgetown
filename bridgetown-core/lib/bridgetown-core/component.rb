@@ -3,6 +3,7 @@
 module Bridgetown
   class Component
     using Bridgetown::Refinements
+    include Bridgetown::ImportsRenderable
     include Bridgetown::Streamlined
     extend Forwardable
 
@@ -112,6 +113,13 @@ module Bridgetown
       rescue RuntimeError, TypeError
         source_location
       end
+
+      # Define a set of imports (helper methods) used to render partials or components
+      def imports(**import_hash)
+        return @import_hash || {} if import_hash.empty?
+
+        @import_hash = import_hash
+      end
     end
 
     # If a content block was originally passed into via `render`, capture its output.
@@ -207,6 +215,7 @@ module Bridgetown
           # subscribe so resources are attached to this component within effect
           signal.value
         end
+        _import_imports
         before_render
         template
       else
@@ -237,6 +246,16 @@ module Bridgetown
     # be rendered based on initialized data or other logic.
     def render?
       true
+    end
+
+    def _import_imports
+      return unless self.class.imports
+
+      component_dir = File.dirname(self.class.source_location)
+
+      self.class.imports.each do |import_key, import_path|
+        _define_import_helper_method(import_key, import_path, view_context, component_dir)
+      end
     end
 
     def _renderer

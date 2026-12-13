@@ -2,6 +2,9 @@
 layout: serblayout
 title: I'm an Serbea Page
 page_var: 123
+imports:
+  card: Card
+  ruby_component: RubyComponent
 ---
 
 One two three: {%= page.data[:page_var] * 10 %}
@@ -25,9 +28,9 @@ Oats, {{ ["peas", "beans", "barley"] | array_to_sentence_string }} grow.
 
 <p class="{%= class_map blank: !''.empty?, truthy: true, 'more-truthy' => 'yes' == 'yes', falsy: nil, 'more-falsy' => 'no' == 'yes' %}">classes!</p>
 
-{%@ RubyComponent %}
+{%= ruby_component %}
 
-{%= render(Card.new(title: "I'm a card", footer: "I'm a footer")) do |c| %}
+{%= card(title: "I'm a card", footer: "I'm a footer") do |c| %}
   {% c.slot :image do %}
     <img src="test.jpg" />
   {% end %}
