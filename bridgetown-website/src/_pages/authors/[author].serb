@@ -6,6 +6,8 @@ prototype:
   term: author
   data: authors
   data_label: name
+imports:
+  card: PostCard
 ---
 
 {% data.breadcrumbs_for_layout = capture do %}
@@ -37,7 +39,7 @@ prototype:
 
 <ul class="info-grid highlighted-cards">
   {% paginator.resources.each do |post| %}
-    <li>{%@ PostCard post: post %}</li>
+    <li>{%= card post: %}</li>
   {% end %}
 </ul>
 

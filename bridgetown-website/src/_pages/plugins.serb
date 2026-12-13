@@ -4,6 +4,9 @@ front_matter do
   exclude_from_search true
   center_plugins -> { site.collections.plugins.select { _1.data.center_program } }
   regular_plugins -> { site.collections.plugins.reject { _1.data.center_program } }
+  imports do
+    grid PluginsGrid
+  end
 end
 ```
 
@@ -38,10 +41,10 @@ Get support, promotions, and community! [Learn more about Center here.](/plugins
 
 {% end %}
 
-{%@ PluginsGrid plugins: data.center_plugins %}
+{%= grid plugins: center_plugins %}
 
 <hr />
 
 <h2>Additional Plugins</h2>
 
-{%@ PluginsGrid plugins: data.regular_plugins %}
+{%= grid plugins: regular_plugins %}

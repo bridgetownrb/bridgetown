@@ -3,6 +3,8 @@ title: Permalinks
 order: 0
 top_section: Writing Content
 category: resources
+imports:
+  variables_table: Documentation::VariablesTable
 ---
 
 A permalink is the determination of what the output URL of your [resource](/docs/resources) will be. Every resource uses a _permalink processor_ to figure out where to save your transformed resource in the output folder tree.
@@ -72,4 +74,4 @@ All of the segments you see above starting with a colon, such as `:year` or `:sl
 
 Here's the full list of built-in placeholders available:
 
-{%@ Documentation::VariablesTable data: site.signals, scope: :permalinks %}
+{%= variables_table data: site.signals, scope: :permalinks %}
