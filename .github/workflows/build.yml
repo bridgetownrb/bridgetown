@@ -13,7 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        ruby_version: [3.3.11, 3.4.7, 4.0.2]
+        ruby_version: ['3.3', '3.4', '4.0']
+    # Right now this resolves to always false, but im not sure the intent here. Should it be `matrix.ruby_version`?
     continue-on-error: ${{ endsWith(matrix.ruby, 'head') || matrix.ruby == 'debug' }}
     # Has to be top level to cache properly
     env:
