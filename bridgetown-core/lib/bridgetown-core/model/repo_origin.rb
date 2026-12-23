@@ -78,7 +78,7 @@ module Bridgetown
 
       def relative_path
         @relative_path ||= Pathname.new(
-          Addressable::URI.unescape(url.path.delete_prefix("/"))
+          Addressable::URI.unescape(url.path).delete_prefix("/")
         )
       end
 
@@ -92,7 +92,7 @@ module Bridgetown
       end
 
       def original_path
-        @original_path ||= relative_path.expand_path(site.source)
+        @original_path ||= Pathname.new(Bridgetown.sanitized_path(site.source, relative_path.to_s))
       end
 
       def exists?
