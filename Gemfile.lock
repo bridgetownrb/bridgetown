@@ -27,7 +27,7 @@ PATH
       rack (>= 3.0)
       rackup (~> 2.0)
       rake (>= 13.0)
-      roda (~> 3.46)
+      roda (~> 3.108)
       rouge (>= 3.0, < 5.0)
       samovar (= 2.4.1)
       securerandom (~> 0.4)
@@ -192,7 +192,7 @@ GEM
     reverse_markdown (3.0.0)
       nokogiri
     rexml (3.4.4)
-    roda (3.98.0)
+    roda (3.111.0)
       rack
     rouge (4.6.1)
     rubocop (1.81.7)
