@@ -43,7 +43,7 @@ class Routes::Preview < Bridgetown::Rack::Routes
       r.get String, String do |collection, path|
         item = Bridgetown::Model::Base.find("repo://#{collection}/#{path}")
 
-        if item.content.empty?
+        unless item.content
           response.status = 404
           next Bridgetown::Model::Base.find("repo://pages/_pages/404.html")
         end
