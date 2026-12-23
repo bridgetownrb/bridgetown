@@ -279,6 +279,10 @@ If you need to link to a specific section within a resource (aka anchor), use a 
 
 If you'd like to opt-out any resource from being processed for wikilinks, add `bypass_wikilinks: true` to its front matter. To disable multiple resources at once, you can use [[Front Matter Defaults]].
 
+{%@ Note do %}
+  There is also a `wikilinkify` helper provided, if you need to to convert wikilinks to Markdown links in any arbitrary string. This logic is done automatically when using `markdownify` helper if wikilinks has been initialized for the project (regardless of the bypass mentioned above).
+{% end %}
+
 ## Configuring Permalinks
 
 Bridgetown uses permalink "templates" to determine the default permalink to use for resource destination URLs. You can override a resource permalink on a case-by-case basis by using the `permalink` front matter key. Otherwise, the permalink is determined as follows (unless you change the site config):

@@ -50,7 +50,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency("rack",                      ">= 3.0")
   spec.add_dependency("rackup",                    "~> 2.0")
   spec.add_dependency("rake",                      ">= 13.0")
-  spec.add_dependency("roda",                      "~> 3.46")
+  spec.add_dependency("roda",                      "~> 3.108")
   spec.add_dependency("rouge",                     [">= 3.0", "< 5.0"])
   spec.add_dependency("samovar",                   "2.4.1") # pinned due to https://github.com/bridgetownrb/bridgetown/issues/1114
   spec.add_dependency("securerandom",              "~> 0.4")

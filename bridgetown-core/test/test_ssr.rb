@@ -141,5 +141,20 @@ class TestSSR < BridgetownUnitTest
     ensure
       site.config.base_path = original_base_path
     end
+
+    it "applies custom session options passed as a hash" do
+      expect(app.opts.dig(:sessions, :cookie_options, :same_site)) == :strict
+    end
+
+    it "loads and renders models only within site source tree" do
+      get "/preview/pages/index.md"
+
+      expect(last_response).is? :ok?
+      expect(last_response.body) << "<p>Hello <strong>world</strong>!</p>"
+
+      get "/preview/pages/..%2F..%2Fsource%2Fsrc%2Finfo.md"
+
+      expect(last_response).isnt? :ok?
+    end
   end
 end

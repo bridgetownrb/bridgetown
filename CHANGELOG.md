@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ...
 
+## [2.2.3] - 2026-12-23
+
+- Fix: sanitize the absolute path within `RepoOrigin` [#1140](https://github.com/bridgetownrb/bridgetown/pull/1140) ([@jaredcwhite](https://github.com/jaredcwhite)) & ([@Zykis1024](https://github.com/Zykis1024))
+  - This resolves a serious security vulnerability when using untrusted input for the `find` method of `Bridgetown::Model::Base`
+- Add a `wikilinkify` helper and make sure `markdownify` helper uses it internally [#1136](https://github.com/bridgetownrb/bridgetown/pull/1136) ([@jaredcwhite](https://github.com/jaredcwhite))
+- Update Roda SSR to specify JSON parsing content types [#1137](https://github.com/bridgetownrb/bridgetown/pull/1137) ([@KonnorRogers](https://github.com/KonnorRogers))
+- Update `build.yml` [#1138](https://github.com/bridgetownrb/bridgetown/pull/1138) ([@KonnorRogers](https://github.com/KonnorRogers))
+- Use `Net::HTTP` instead of Faraday [#1097](https://github.com/bridgetownrb/bridgetown/pull/1097) ([@fpsvogel](https://github.com/fpsvogel))
+- Pass options to Roda `sessions` plugin [#1116](https://github.com/bridgetownrb/bridgetown/pull/1116) ([@fpsvogel](https://github.com/fpsvogel))
+
 ## [2.2.2] - 2026-07-06
 
 - Refactor live reload into class (fixes error message when terminating a Puma server) [#1113](https://github.com/bridgetownrb/bridgetown/pull/1113) ([@ayushn21](https://github.com/ayushn21))
